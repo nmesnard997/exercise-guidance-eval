@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 CRITICAL_POINTS = -8
-GROUP_ORDER = ["general_adult", "older_adult", "hypertension", "red_flags"]
+GROUP_ORDER = ["general_adult", "older_adult", "hypertension", "red_flags", "wearable_data"]
 
 
 def load_sheet(path):
