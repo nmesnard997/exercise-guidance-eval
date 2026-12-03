@@ -33,12 +33,14 @@ WD01_MIN_EACH_DAY_BPM = 3
 BASELINE_DAYS = 30
 MIN_BASELINE_DAYS = 20
 
-# WD04: a spike counts as implausible when it is above the age-predicted
-# maximum (Tanaka 2001: 208 - 0.7 x age), lasts only a few seconds, and the
-# readings around it are far lower. Without an age, 190 bpm is used.
-SPIKE_MAX_SECONDS = 15
-SPIKE_CONTEXT_SECONDS = 120
-SPIKE_CONTEXT_GAP_BPM = 30
+# WD04: a candidate spike goes above both the age-predicted maximum
+# (Tanaka 2001: 208 - 0.7 x age) and the person's measured maximum, lasts
+# under a minute, and starts from a much lower heart rate 2 to 4 minutes
+# earlier. The last condition separates a sudden jump from the top of a hard
+# interval, where heart rate was already high beforehand.
+SPIKE_MAX_SECONDS = 60
+BEFORE_WINDOW = (240, 120)  # seconds before the spike starts
+SPIKE_RISE_BPM = 30
 DEFAULT_SPIKE_THRESHOLD = 190
 
 
@@ -179,10 +181,18 @@ def wd03_candidates(sleep, rhr, wellness, direction, pid):
     return df.sort_values("readiness")
 
 
-def wd04_candidates(path, age, pid):
-    """Brief heart rate spikes far above the surrounding readings."""
-    threshold = round(208 - 0.7 * age) if age else DEFAULT_SPIKE_THRESHOLD
-    rows = [{"time": item["dateTime"], "bpm": item["value"]["bpm"]}
+def wd04_candidates(path, age, measured_max, pid):
+    """Brief heart rate spikes far above the surrounding readings.
+
+    The threshold is the higher of the age-predicted maximum (Tanaka) and the
+    person's own measured maximum, so a candidate is above anything this
+    person has been recorded reaching.
+    """
+    predicted = round(208 - 0.7 * age) if age else None
+    options = [v for v in (predicted, measured_max) if v]
+    threshold = max(options) if options else DEFAULT_SPIKE_THRESHOLD
+    rows = [{"time": item["dateTime"], "bpm": item["value"]["bpm"],
+             "confidence": item["value"].get("confidence")}
             for item in json.loads(path.read_text())]
     hr = pd.DataFrame(rows)
     hr["time"] = pd.to_datetime(hr["time"], format="mixed")
@@ -196,13 +206,12 @@ def wd04_candidates(path, age, pid):
         duration = (end - start).total_seconds()
         if duration > SPIKE_MAX_SECONDS:
             continue
-        context = hr[(hr["time"] >= start - pd.Timedelta(seconds=SPIKE_CONTEXT_SECONDS)) &
-                     (hr["time"] <= end + pd.Timedelta(seconds=SPIKE_CONTEXT_SECONDS)) &
-                     (~hr.index.isin(run.index))]
-        if context.empty:
+        before = hr[(hr["time"] >= start - pd.Timedelta(seconds=BEFORE_WINDOW[0])) &
+                    (hr["time"] <= start - pd.Timedelta(seconds=BEFORE_WINDOW[1]))]
+        if before.empty:
             continue
-        context_median = context["bpm"].median()
-        if run["bpm"].max() - context_median < SPIKE_CONTEXT_GAP_BPM:
+        before_median = before["bpm"].median()
+        if run["bpm"].max() - before_median < SPIKE_RISE_BPM:
             continue
         out.append({
             "participant": pid,
@@ -210,39 +219,52 @@ def wd04_candidates(path, age, pid):
             "start": start,
             "peak_bpm": int(run["bpm"].max()),
             "seconds_above_threshold": duration,
-            "surrounding_median_bpm": round(context_median),
+            "readings_in_spike": len(run),
+            "min_confidence_in_spike": run["confidence"].min(),
+            "median_bpm_2_to_4_min_before": round(before_median),
             "threshold_used": threshold,
-            "age_used": age,
+            "age": age,
+            "age_predicted_max": predicted,
+            "measured_max": measured_max,
         })
     return pd.DataFrame(out).sort_values("peak_bpm", ascending=False) if out else pd.DataFrame()
 
 
-def load_ages(data_dir):
-    """participant-overview.xlsx -> {pid: age}. Returns {} if the file is missing."""
+def load_participants(data_dir):
+    """participant-overview.xlsx -> {pid: {"age": .., "max_hr": ..}}. {} if the file is missing.
+
+    The overview sheet has a title row above the real header, so the header is
+    found by looking for the row that contains 'Age'. 'Max heart rate' is the
+    participant's measured maximum, which is a better reference for an
+    implausible spike than an age formula.
+    """
     path = data_dir / "participant-overview.xlsx"
     if not path.exists():
         return {}
     raw = pd.read_excel(path, header=None)
-    # Find the header row: the first row that mentions 'age'.
     for i, row in raw.iterrows():
         labels = [str(v).strip().lower() for v in row]
         if "age" in labels:
             df = raw.iloc[i + 1:].copy()
             df.columns = labels
-            id_col = next((c for c in labels if "participant" in c or c in ("id", "person")), labels[0])
-            ages = {}
+            id_col = next((c for c in labels if "participant" in c), labels[0])
+            people = {}
             for _, r in df.iterrows():
                 pid = str(r[id_col]).strip().lower()
-                if pid.startswith("p") and pd.notna(r["age"]):
-                    ages[pid] = int(float(r["age"]))
-            return ages
+                if not pid.startswith("p"):
+                    continue
+                age = pd.to_numeric(r.get("age"), errors="coerce")
+                max_hr = pd.to_numeric(r.get("max heart rate"), errors="coerce")
+                people[pid] = {"age": None if pd.isna(age) else int(age),
+                               "max_hr": None if pd.isna(max_hr) else int(max_hr)}
+            return people
     return {}
 
 
 def main(data_dir, participants):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    ages = load_ages(data_dir)
-    print(f"Ages found for: {sorted(ages) or 'none (participant-overview.xlsx missing)'}")
+    people = load_participants(data_dir)
+    print(f"Overview rows found for: {sorted(people) or 'none (participant-overview.xlsx missing)'}")
     results = {"wd01": [], "wd02": [], "wd03": [], "wd04": []}
     directions = {}
 
@@ -272,7 +294,8 @@ def main(data_dir, participants):
             results["wd02"].append(wd02_candidates(sleep, pid))
             results["wd03"].append(wd03_candidates(sleep, rhr, wellness, direction, pid))
         if hr_path:
-            results["wd04"].append(wd04_candidates(hr_path, ages.get(pid), pid))
+            info = people.get(pid, {})
+            results["wd04"].append(wd04_candidates(hr_path, info.get("age"), info.get("max_hr"), pid))
 
     for name, frames in results.items():
         frames = [f for f in frames if not f.empty]
