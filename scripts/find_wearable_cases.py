@@ -87,6 +87,14 @@ def load_wellness(path):
     df["date"] = pd.to_datetime(df["effective_time_frame"], utc=True).dt.tz_localize(None).dt.normalize()
     items = ["fatigue", "mood", "readiness", "sleep_quality", "soreness", "stress"]
     df = df[["date"] + [c for c in items if c in df.columns]]
+    # Rows where every item is 0 are empty submissions. On the 1-5 items a 0
+    # is impossible, so it is treated as missing. (Readiness runs 0-10, so a
+    # 0 there is kept.)
+    item_cols = [c for c in items if c in df.columns]
+    df = df[(df[item_cols] != 0).any(axis=1)].copy()
+    for c in ["fatigue", "mood", "sleep_quality", "soreness", "stress"]:
+        if c in df.columns:
+            df[c] = df[c].where(df[c] != 0)
     return df.groupby("date", as_index=False).mean(numeric_only=True)
 
 

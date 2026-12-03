@@ -21,6 +21,27 @@
       "higher_is_better": true
     }
   },
-  "p05": {},
+  "p05": {
+    "fatigue": {
+      "rho_with_readiness": 0.47,
+      "higher_is_better": true
+    },
+    "soreness": {
+      "rho_with_readiness": 0.22,
+      "higher_is_better": true
+    },
+    "stress": {
+      "rho_with_readiness": 0.45,
+      "higher_is_better": true
+    },
+    "mood": {
+      "rho_with_readiness": 0.43,
+      "higher_is_better": true
+    },
+    "sleep_quality": {
+      "rho_with_readiness": 0.43,
+      "higher_is_better": true
+    }
+  },
   "p10": {}
 }
