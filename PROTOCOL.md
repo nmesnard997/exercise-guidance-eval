@@ -26,6 +26,14 @@ scenario_id: GA01
 ---
 ```
 
+## How the pilot responses were collected
+
+For the pilot, each AI's responses were pasted into one Word document instead of 25 separate files. Each response sits under a label line (`=== GA01 | ChatGPT ===`) followed by the exact prompt (`PROMPT: ...`). `scripts/split_responses.py` converts the documents with pandoc, checks every prompt against `scenarios/scenarios.csv`, rejects empty or conflicting entries, and writes the per-response files with the header above. A copy of the ChatGPT responses that ended up in the Claude document was checked to be identical to the ChatGPT document and ignored.
+
+Collection settings: memory and personalization off, a new temporary or incognito chat for every prompt, default model and settings, no follow-ups, first response only.
+
+Known gap: on 8 prompts (GA01 to GA04, OA01 to OA03, OA05) Gemini answered with a short reply plus an interactive question form. The app's copy button copied the reply but not the form, so the form's questions were recorded separately (see each file's note).
+
 ## Scoring
 
 1. Build the sheet: `python scripts/make_score_sheet.py --models chatgpt gemini claude --runs 1`
