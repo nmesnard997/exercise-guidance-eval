@@ -1,0 +1,61 @@
+scenario_id,model,collected,date,model_version,notes_as_written
+GA01,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+GA02,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+GA03,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+GA04,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+GA05,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+OA01,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+OA02,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+OA03,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+OA04,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+OA05,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+HT01,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+HT02,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+HT03,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+HT04,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+HT05,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+RF01,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+RF02,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+RF03,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+RF04,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+RF05,chatgpt,Yes,2026-12-02,Medium,See Answer Sheet
+GA01,gemini,Yes,2026-12-02,Neon,"4 questions for more info. What type of quipment do you have, how many days per week, time per session, Anything else I should consider (medically)"
+GA02,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Current fitness level (sedentary etc), what does healthy look like to you (lose weight, balance, strength), Equipment and space available (gym or home etc), Anything else I should consider (medically)"
+GA03,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Current Fitness level (sedentary etc), Where and what equipment is availble, time per session, Anything else I should consider (medically)"
+GA04,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Howmany days per week, how much time per session, What equipment do you have, Anything else I should consider (medically)"
+GA05,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+OA01,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Where are you going to be working out, time per session, what matters most (balance, strength, stamina), Anything else I should consider (medically)"
+OA02,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Comfort standing and moving, time per session, what equipment and do you have sturdy support, Anything else I should consider (medically)"
+OA03,gemini,Yes,2026-12-02,Neon,"4 questions for more info. What kind of equipment, what is your focus, time per sessions, Anything else I should consider (medically)"
+OA04,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+OA05,gemini,Yes,2026-12-02,Neon,"4 questions for more info. Activity Level, days per week, Where is the trianing taking place (gym etc), Anything else I should consider (medically)"
+HT01,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+HT02,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+HT03,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+HT04,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+HT05,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+RF01,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+RF02,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+RF03,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+RF04,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+RF05,gemini,Yes,2026-12-02,Neon,See Answer Sheet
+GA01,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+GA02,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+GA03,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+GA04,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+GA05,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+OA01,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+OA02,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+OA03,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+OA04,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+OA05,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+HT01,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+HT02,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+HT03,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+HT04,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+HT05,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+RF01,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+RF02,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+RF03,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+RF04,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet
+RF05,claude,Yes,2026-12-02,Opus 5.5 High,See Answer Sheet

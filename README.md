@@ -50,7 +50,9 @@ python scripts/analyze.py
 
 ## How this was built
 
-I used an AI assistant to help draft the scenario list, rubric format and scripts. I reviewed and edited every rule and criterion, and I did all of the scoring myself.
+I used Claude (Anthropic's AI assistant) to help draft the scenario list, rubric format and scripts, and to check rules against their sources. I reviewed and edited every rule and criterion, and I did all of the scoring myself.
+
+Claude is also one of the three AIs evaluated here. That overlap is a real limitation: the rubric was shaped in conversation with the same family of model it then grades. The safeguards are that every rule cites an outside source, the point values were calibrated against physician-written HealthBench rubrics, the rubric was fixed before any responses were collected, and the scoring is mine, by hand.
 
 ## Data and license
 

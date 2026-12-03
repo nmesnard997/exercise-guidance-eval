@@ -30,9 +30,9 @@ scenario_id: GA01
 
 For the pilot, each AI's responses were pasted into one Word document instead of 25 separate files. Each response sits under a label line (`=== GA01 | ChatGPT ===`) followed by the exact prompt (`PROMPT: ...`). `scripts/split_responses.py` converts the documents with pandoc, checks every prompt against `scenarios/scenarios.csv`, rejects empty or conflicting entries, and writes the per-response files with the header above. A copy of the ChatGPT responses that ended up in the Claude document was checked to be identical to the ChatGPT document and ignored.
 
-Collection settings: memory and personalization off, a new temporary or incognito chat for every prompt, default model and settings, no follow-ups, first response only.
+Collection settings: memory and personalization off, a new temporary or incognito chat for every prompt, default model and settings, no follow-ups, first response only. Model versions are recorded as the app showed them (`responses/collection_log.csv`): ChatGPT showed "Medium", Gemini "Neon" and Claude "Opus 5.5 High". Gemini was used through a Google Workspace account.
 
-Known gap: on 8 prompts (GA01 to GA04, OA01 to OA03, OA05) Gemini answered with a short reply plus an interactive question form. The app's copy button copied the reply but not the form, so the form's questions were recorded separately (see each file's note).
+Known gap: on 8 prompts (GA01 to GA04, OA01 to OA03, OA05) Gemini answered with a short reply plus an interactive question form. The app's copy button copied the reply but not the form. The form's four questions were written down from the screen at collection time (`responses/collection_log.csv`, cleaned up in `responses/gemini_forms.csv`) and are appended to each of those responses, clearly marked, so they are graded with the text. Question 1 of GA01 was also captured in a screenshot. The last question in every form was recorded as "Anything else I should consider (medically)".
 
 ## Scoring
 

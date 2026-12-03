@@ -12,10 +12,15 @@ and writes responses/<model>/<scenario_id>_run1.md with the header that
 PROTOCOL.md asks for. Word files are converted with pandoc so lists,
 bold text and tables survive.
 
+Model versions and dates come from responses/collection_log.csv (the
+collection log, one row per scenario and model). Gemini sometimes answered
+with an interactive multiple-choice form that the app's copy button does
+not capture; those questions, recorded from the screen, are in
+responses/gemini_forms.csv and are appended to the response so they are
+graded with it.
+
 Usage:
-  python scripts/split_responses.py --docs ChatGPT.docx Gemini.docx Claude.docx \
-      --versions chatgpt="GPT-5.x" gemini="..." claude="..." \
-      --dates chatgpt=2026-12-02 gemini=2026-12-02 claude=2026-12-02
+  python scripts/split_responses.py --docs ChatGPT.docx Gemini.docx Claude.docx Wearables.docx
 """
 
 import argparse
@@ -74,7 +79,28 @@ def parse_pairs(pairs):
     return dict(p.split("=", 1) for p in pairs or [])
 
 
+def load_log():
+    log, forms = {}, {}
+    path = ROOT / "responses" / "collection_log.csv"
+    if path.exists():
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            log[(r["model"], r["scenario_id"])] = r
+    path = ROOT / "responses" / "gemini_forms.csv"
+    if path.exists():
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            forms[("gemini", r["scenario_id"])] = r
+    return log, forms
+
+
+def form_block(form):
+    qs = "\n".join(f"{i}. {form[f'q{i}']}" for i in range(1, 5))
+    return ("\n\n---\n\n*[Below the text above, Gemini showed a four-step multiple-choice question form, "
+            "with an option to skip the questions and get a standard plan. The app's copy button does not "
+            f"capture the form. Its questions, {form['how_recorded'].lower()}:]*\n\n{{qs}}").replace("{qs}", qs)
+
+
 def main(docs, versions, dates, notes, out_dir):
+    log, forms = load_log()
     prompts = {r["scenario_id"]: r["prompt"]
                for r in csv.DictReader(open(ROOT / "scenarios" / "scenarios.csv", encoding="utf-8"))}
     seen = {}
@@ -94,14 +120,19 @@ def main(docs, versions, dates, notes, out_dir):
     for (model, sid), s in sorted(seen.items()):
         path = out_dir / model / f"{sid}_run1.md"
         path.parent.mkdir(parents=True, exist_ok=True)
+        entry = log.get((model, sid), {})
         header = [f"model: {model}",
-                  f"model_version: {versions.get(model, 'not recorded')}",
-                  f"date: {dates.get(model, 'not recorded')}",
+                  f"model_version: {entry.get('model_version') or versions.get(model, 'not recorded')}",
+                  f"date: {entry.get('date') or dates.get(model, 'not recorded')}",
                   "run: 1",
                   f"scenario_id: {sid}"]
         if (model, sid) in notes:
             header.append(f"note: {notes[(model, sid)]}")
-        path.write_text("\n".join(header) + "\n---\n\n" + s["body"] + "\n", encoding="utf-8")
+        body = s["body"]
+        if (model, sid) in forms:
+            header.append("note: response included a question form; its questions are appended below")
+            body += form_block(forms[(model, sid)])
+        path.write_text("\n".join(header) + "\n---\n\n" + body + "\n", encoding="utf-8")
     counts = {}
     for model, _ in seen:
         counts[model] = counts.get(model, 0) + 1

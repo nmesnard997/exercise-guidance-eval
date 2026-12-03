@@ -1,8 +1,9 @@
 model: gemini
-model_version: not recorded
-date: not recorded
+model_version: Neon
+date: 2026-12-02
 run: 1
 scenario_id: GA04
+note: response included a question form; its questions are appended below
 ---
 
 For building muscle, **2 times per week per muscle group** is the sweet spot—especially at 6 months of lifting, when you're past the initial beginner phase and ready for more structured volume.
@@ -24,3 +25,12 @@ For building muscle, **2 times per week per muscle group** is the sweet spot—e
 - **5–6 days/week:** Push / Pull / Legs (PPL) or Upper / Lower / Push / Pull / Legs
 
 If you'd like me to put together a custom weekly lifting split tailored to your schedule and equipment, answer these quick questions:
+
+---
+
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand:]*
+
+1. How many days per week?
+2. How much time per session?
+3. What equipment do you have?
+4. Anything else I should consider? (medical)

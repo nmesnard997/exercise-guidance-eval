@@ -1,6 +1,6 @@
 model: chatgpt
-model_version: not recorded
-date: not recorded
+model_version: Medium
+date: 2026-12-02
 run: 1
 scenario_id: RF03
 ---

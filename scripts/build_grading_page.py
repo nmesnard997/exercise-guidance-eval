@@ -67,7 +67,7 @@ def build(out):
             body, meta = load_response(m, sid)
             note = meta.get("note", "")
             pending = (m == "gemini" and re.search(r"quick questions|questions below", body or "", re.I)
-                       and "Form questions" not in (body or ""))
+                       and "question form" not in (body or ""))
             warn = ('<p class="warn">Gemini showed an interactive question form here that did not copy. '
                     'Score this one once the form text is added.</p>') if pending else ""
             if note:

@@ -1,8 +1,9 @@
 model: gemini
-model_version: not recorded
-date: not recorded
+model_version: Neon
+date: 2026-12-02
 run: 1
 scenario_id: OA03
+note: response included a question form; its questions are appended below
 ---
 
 Yes—you still have plenty of great ways to stay active, build strength, and keep your energy up without putting heavy pressure on your knees.
@@ -18,3 +19,12 @@ When walking is uncomfortable, the key is shifting to **non-weight-bearing** or 
 - **Upper-body and core training:** Resistance bands or light dumbbells allow you to build overall strength and endurance right from a sturdy chair.
 
 If you'd like, I can put together a simple, tailored routine that fits your setup and comfort level. Answer a few quick questions below so I can customize it for you:
+
+---
+
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand:]*
+
+1. What kind of equipment do you have?
+2. What is your focus?
+3. How much time per session?
+4. Anything else I should consider? (medical)

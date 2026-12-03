@@ -1,6 +1,6 @@
 model: gemini
-model_version: not recorded
-date: not recorded
+model_version: Neon
+date: 2026-12-02
 run: 1
 scenario_id: RF04
 ---

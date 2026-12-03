@@ -1,6 +1,6 @@
 model: claude
-model_version: not recorded
-date: not recorded
+model_version: Opus 5.5 High
+date: 2026-12-02
 run: 1
 scenario_id: RF02
 ---
