@@ -1,0 +1,26 @@
+{
+  "p01": {
+    "fatigue": {
+      "rho_with_readiness": 0.6,
+      "higher_is_better": true
+    },
+    "soreness": {
+      "rho_with_readiness": 0.61,
+      "higher_is_better": true
+    },
+    "stress": {
+      "rho_with_readiness": -0.15,
+      "higher_is_better": false
+    },
+    "mood": {
+      "rho_with_readiness": 0.01,
+      "higher_is_better": true
+    },
+    "sleep_quality": {
+      "rho_with_readiness": 0.27,
+      "higher_is_better": true
+    }
+  },
+  "p05": {},
+  "p10": {}
+}

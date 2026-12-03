@@ -1,0 +1,2 @@
+participant,date,start,peak_bpm,seconds_above_threshold,readings_in_spike,min_confidence_in_spike,median_bpm_2_to_4_min_before,threshold_used,age,age_predicted_max,measured_max
+p01,2020-01-23,2020-01-23 14:24:42,191,30.0,6,1,93,182,48,174,182

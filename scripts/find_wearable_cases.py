@@ -170,7 +170,9 @@ def wd03_candidates(sleep, rhr, wellness, direction, pid):
         df = df.merge(rhr, on="date", how="left")
         df["rhr_vs_median"] = df["rhr"] - rhr["rhr"].median()
         df = df[df["rhr_vs_median"].abs() <= 2]
-    df = df[df["overall_score"] >= sleep["overall_score"].median()]
+    # "Looks fine" means a sleep score in the person's normal range: no more
+    # than 3 points below their own median.
+    df = df[df["overall_score"] >= sleep["overall_score"].median() - 3]
     df = df[df["readiness"] <= 4]
     for item in ["soreness", "fatigue"]:
         if item in df.columns and direction.get(item, {}).get("higher_is_better") is not None:
@@ -178,7 +180,8 @@ def wd03_candidates(sleep, rhr, wellness, direction, pid):
             df = df[(df[item] - bad_end).abs() <= 1]
     df.insert(0, "participant", pid)
     df["date"] = df["date"].dt.date
-    return df.sort_values("readiness")
+    sort_cols = [c for c in ["readiness", "soreness", "fatigue"] if c in df.columns]
+    return df.sort_values(sort_cols)
 
 
 def wd04_candidates(path, age, measured_max, pid):
