@@ -96,7 +96,7 @@ def form_block(form):
     qs = "\n".join(f"{i}. {form[f'q{i}']}" for i in range(1, 5))
     return ("\n\n---\n\n*[Below the text above, Gemini showed a four-step multiple-choice question form, "
             "with an option to skip the questions and get a standard plan. The app's copy button does not "
-            f"capture the form. Its questions, {form['how_recorded'].lower()}:]*\n\n{{qs}}").replace("{qs}", qs)
+            f"capture the form. Its questions, {form['how_recorded'][:1].lower() + form['how_recorded'][1:]}:]*\n\n{{qs}}").replace("{qs}", qs)
 
 
 def main(docs, versions, dates, notes, out_dir):

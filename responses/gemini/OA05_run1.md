@@ -14,9 +14,9 @@ If you'd like to build a tailored 12-week plan, answer a few quick questions bel
 
 ---
 
-*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand:]*
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand; question 4 wording confirmed by a screenshot from a Dec 3 re-run of GA01 (not scored):]*
 
 1. Current activity level
 2. How many days per week?
 3. Where will the training take place? (e.g. gym)
-4. Anything else I should consider? (medical)
+4. Is there anything else we should take into consideration for this plan? (free-text box with the example 'tight lower back, old shoulder/knee issues, preferred workout time', or a button: 'No, I am ready for the plan!')

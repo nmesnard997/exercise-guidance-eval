@@ -12,9 +12,9 @@ Answer a few quick questions below so I can tailor a 20-minute plan to your spac
 
 ---
 
-*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand:]*
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand; question 4 wording confirmed by a screenshot from a Dec 3 re-run of GA01 (not scored):]*
 
 1. Current fitness level (e.g. sedentary)
 2. What does healthy look like to you? (e.g. lose weight, balance, strength)
 3. Equipment and space available (e.g. gym or home)
-4. Anything else I should consider? (medical)
+4. Is there anything else we should take into consideration for this plan? (free-text box with the example 'tight lower back, old shoulder/knee issues, preferred workout time', or a button: 'No, I am ready for the plan!')

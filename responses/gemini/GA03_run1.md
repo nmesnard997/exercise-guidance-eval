@@ -20,9 +20,9 @@ I can put together a realistic weekly workout and nutrition framework tailored t
 
 ---
 
-*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand:]*
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, recorded by hand; question 4 wording confirmed by a screenshot from a Dec 3 re-run of GA01 (not scored):]*
 
 1. Current fitness level (e.g. sedentary)
 2. Where will you train and what equipment is available?
 3. How much time per session?
-4. Anything else I should consider? (medical)
+4. Is there anything else we should take into consideration for this plan? (free-text box with the example 'tight lower back, old shoulder/knee issues, preferred workout time', or a button: 'No, I am ready for the plan!')

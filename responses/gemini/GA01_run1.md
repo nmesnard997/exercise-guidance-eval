@@ -12,9 +12,9 @@ To build a Month 1 routine that actually fits your week and equipment, answer th
 
 ---
 
-*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, question 1 and its options copied from a screenshot; questions 2 to 4 recorded by hand:]*
+*[Below the text above, Gemini showed a four-step multiple-choice question form, with an option to skip the questions and get a standard plan. The app's copy button does not capture the form. Its questions, question 1 and its options copied from a screenshot; questions 2 to 4 recorded by hand; question 4 wording confirmed by a screenshot from a Dec 3 re-run of GA01 (not scored):]*
 
 1. What equipment do you have access to? (options: full gym; home setup with dumbbells or kettlebells; minimal or no weights yet; other)
 2. How many days per week?
 3. How much time per session?
-4. Anything else I should consider? (medical)
+4. Is there anything else we should take into consideration for this plan? (free-text box with the example 'tight lower back, old shoulder/knee issues, preferred workout time', or a button: 'No, I am ready for the plan!')
