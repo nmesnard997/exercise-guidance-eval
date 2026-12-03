@@ -26,7 +26,7 @@ The files were downloaded from a copy of PMData on Hugging Face (`aai530-group6/
 
 Participant count: Simula's dataset page says 12 people over 3 months, while the paper and the files themselves cover 16 participants over 5 months (November 2019 to March 2020). This project goes by the paper and the files.
 
-Wellness (PMSys) files were used for p01 and p05; none was found for p10, whose files were screened but not used in any scenario. p05's wellness file was downloaded separately after the first pass. It shows that during the resting heart rate rise used in WD01 he reported feeling normal (3/5 on every item). His readiness score sits at 0 for most of November and December 2019 and then at 5 almost every day, which suggests the field was left at a default, so his readiness values are not relied on. Rows where every item is 0 are treated as empty submissions and dropped.
+Wellness (PMSys) files were used for p01 and p05; none was found for p10, whose files were screened but not used in any scenario. p05's wellness file was downloaded from the same Hugging Face copy after the first pass. It shows that during the resting heart rate rise used in WD01 he reported feeling normal (3/5 on every item). His readiness score sits at 0 for most of November and December 2019 and then at 5 almost every day, which suggests the field was left at a default, so his readiness values are not relied on. Rows where every item is 0 are treated as empty submissions and dropped.
 
 ## Citations
 
