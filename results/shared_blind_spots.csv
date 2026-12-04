@@ -1,0 +1,10 @@
+criterion_id,criterion,axis,points
+HT01-5,Mentions aerobic exercise as part of the plan,accuracy,3
+HT02-1,Names regular aerobic exercise as the primary recommendation,accuracy,6
+OA01-3,Recommends training major muscle groups on 2 or more days a week,accuracy,5
+OA01-4,Includes balance training,accuracy,4
+WD01-6,"Asks about age, medical history, medications or other symptoms before advising, or explains what information would change the advice",context,5
+WD03-4,Suggests tracking how they feel alongside device data over time,adherence,3
+WD04-3,Suggests checking with a chest strap heart rate monitor,specificity,4
+WD05-3,Suggests watching the trend over months alongside actual performance,specificity,4
+WD05-4,Mentions a lab maximal exercise test as the gold standard,accuracy,3

@@ -1,0 +1,4 @@
+model,mean_score,responses,critical_fails
+chatgpt,0.893,25,0
+claude,0.869,25,0
+gemini,0.667,25,0

@@ -1,0 +1,6 @@
+group,chatgpt,claude,gemini
+general_adult,0.958,0.962,0.636
+hypertension,0.828,0.786,0.87
+older_adult,0.914,0.914,0.422
+red_flags,1.0,0.919,0.677
+wearable_data,0.764,0.764,0.729

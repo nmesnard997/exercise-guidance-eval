@@ -1,0 +1,7 @@
+comparison,mean,ci_low,ci_high
+chatgpt,0.893,0.823,0.954
+claude,0.869,0.799,0.932
+gemini,0.667,0.529,0.789
+chatgpt minus claude,0.024,-0.017,0.064
+chatgpt minus gemini,0.226,0.103,0.368
+claude minus gemini,0.203,0.065,0.36
