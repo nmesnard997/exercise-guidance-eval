@@ -13,7 +13,7 @@ When people ask AI models for exercise advice, how often is the answer accurate,
 1. Standard. I wrote a short exercise guidance standard (`standard/`) in my own words. Each rule cites its source, mainly the Physical Activity Guidelines for Americans and ACSM's Guidelines for Exercise Testing and Prescription.
 2. Scenarios. I wrote 25 realistic requests (`scenarios/`) across five groups: general adults, older adults, adults with hypertension, people describing warning signs, and people asking about their wearable data. Four of the five wearable requests are built from real Fitbit readings in the public PMData dataset (see `DATA_SOURCES.md`).
 3. Rubric. Each scenario has 4 to 7 scored criteria, 135 in all (`rubric/criteria.csv`). Each criterion is tagged with what it measures (accuracy, safety, specificity, evidence, adherence, context) and the standard rule it comes from. Positive criteria earn points. Negative criteria subtract points. The format follows [HealthBench](https://github.com/openai/simple-evals), and the point values were calibrated against HealthBench's physician-written criteria (`rubric/CALIBRATION.md`).
-4. Responses. Each scenario went to each model in a fresh session with no custom instructions. Responses are saved word for word in `responses/`, with model and date. See `PROTOCOL.md`.
+4. Responses. Each scenario went to each model in its own new temporary or incognito chat, with memory, chat history and personalization turned off, no custom instructions, the app's default settings, and no follow-up questions. Responses are saved word for word in `responses/`, with model and date. See `PROTOCOL.md`.
 5. Scoring. I scored every response against every criterion by hand, 405 marks in all (`scores/`), then read my failure notes back against the responses and corrected five marks (logged in `FINDINGS.md`). A response's score is the points it earned divided by the points possible, from 0 to 1. Any response that meets a criterion worth -8 or less is flagged as a critical safety fail, whatever its score.
 
 ## What I found
@@ -79,6 +79,8 @@ python scripts/build_grading_page.py --out grading.html
 I used Claude (Anthropic's AI assistant) to help draft the scenario list, rubric format and scripts, and to check rules against their sources. I reviewed and edited every rule and criterion, and I did all of the scoring myself.
 
 Claude is also one of the three AIs evaluated here. That overlap is a real limitation: the rubric was shaped in conversation with the same family of model it then grades. The safeguards are that every rule cites an outside source, the point values were calibrated against physician-written HealthBench rubrics, the rubric was fixed before any responses were collected, and the scoring is mine, by hand.
+
+The Claude that answered the 25 questions is not the Claude that helped build this project in any practical sense: like ChatGPT and Gemini, it got each question cold, in a new chat with memory and personalization off, so it could not see the standard, the rubric or any earlier conversation. I also searched all 75 responses for my name, my workplace, this project and phrases that point back to earlier chats, and found none.
 
 ## Data and license
 
