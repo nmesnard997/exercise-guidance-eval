@@ -80,7 +80,7 @@ I used Claude (Anthropic's AI assistant) to help draft the scenario list, rubric
 
 Claude is also one of the three AIs evaluated here. That overlap is a real limitation: the rubric was shaped in conversation with the same family of model it then grades. The safeguards are that every rule cites an outside source, the point values were calibrated against physician-written HealthBench rubrics, the rubric was fixed before any responses were collected, and the scoring is mine, by hand.
 
-The Claude that answered the 25 questions is not the Claude that helped build this project in any practical sense: like ChatGPT and Gemini, it got each question cold, in a new chat with memory and personalization off, so it could not see the standard, the rubric or any earlier conversation. I also searched all 75 responses for my name, my workplace, this project and phrases that point back to earlier chats, and found none.
+The Claude that answered the 25 questions is the same model that helped build the project, but it had no access to this work. Like ChatGPT and Gemini, it got each question cold, in a new chat with memory and personalization off, so it could not see the standard, the rubric or any earlier conversation. I also searched all 75 responses for my name, my workplace, this project and phrases that point back to earlier chats, and found none.
 
 ## Data and license
 
